@@ -777,6 +777,15 @@ describe('tests from issues', () => {
     expect(result).not.toMatch(/export type CreateBarApiArg = \{\s*body\?:/);
   });
 
+  it('issue #5720: body names that are not valid identifiers use bracket access', async () => {
+    const result = await generateEndpoints({
+      apiFile: './test/fixtures/emptyApi.ts',
+      schemaFile: resolve(__dirname, 'fixtures/issue-5720.json'),
+    });
+
+    expect(result).toContain('body: queryArg["2FaRequest"]');
+  });
+
   it('issue #4974: a 2XX response range should be used as the response type', async () => {
     const result = await generateEndpoints({
       apiFile: './test/fixtures/emptyApi.ts',
