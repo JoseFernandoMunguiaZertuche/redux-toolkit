@@ -206,14 +206,19 @@ As a result, the `action` argument for the second `reducer` argument can be infe
 
 ```ts
 function isNumberValueAction(action: UnknownAction): action is PayloadAction<{ value: number }> {
-  return typeof action.payload.value === 'number'
+  return (
+    typeof action.payload === 'object' &&
+    action.payload !== null &&
+    'value' in action.payload &&
+    typeof action.payload.value === 'number'
+  )
 }
 
-createReducer({ value: 0 }, builder =>
-   builder.addMatcher(isNumberValueAction, (state, action) => {
-      state.value += action.payload.value
-   })
-})
+createReducer({ value: 0 }, (builder) =>
+  builder.addMatcher(isNumberValueAction, (state, action) => {
+    state.value += action.payload.value
+  }),
+)
 ```
 
 ## `createSlice`
